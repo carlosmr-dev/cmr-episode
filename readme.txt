@@ -1,4 +1,4 @@
-=== CMR Podcast ===
+=== Simple Podcast Importer ===
 Contributors: carlosmr96
 Donate link: https://www.paypal.me/carlosmr96/5
 Tags: podcast, rss, audio

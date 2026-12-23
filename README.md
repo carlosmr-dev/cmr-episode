@@ -1,4 +1,4 @@
-# CMR Podcast
+# Simple Podcast Importer
 
 Preview and import selected podcast episodes from a public RSS feed.
 
@@ -8,7 +8,7 @@ Preview and import selected podcast episodes from a public RSS feed.
 
 Ajustes → Podcast RSS. Introduce un feed HTTPS con MP3, previsualiza y elige episodios. Revisa y publica los borradores. Inserta `[cmr_episodes]`.
 
-Instala el ZIP individual desde Plugins → Añadir plugin → Subir plugin. Para usar el código fuente, copia la carpeta del plugin en `wp-content/plugins/cmr-episode/`. No requiere compilación. Prueba primero en una web aislada.
+Instala el ZIP individual desde Plugins → Añadir plugin → Subir plugin. Para usar el código fuente, copia la carpeta del plugin en `wp-content/plugins/simple-podcast-importer/`. No requiere compilación. Prueba primero en una web aislada.
 
 ## Usage and limitations
 
@@ -20,7 +20,7 @@ Only fetch authorized public feeds. The server contacts the supplied host and pl
 
 ## Distribución
 
-La versión 1.0.0 contiene el plugin y catálogos de español. El dominio de traducción es **cmr-episode**. El ZIP instalable debe tener una única carpeta raíz con ese nombre y excluir los archivos de desarrollo de .distignore. Conserva los archivos de licencia y las traducciones. Consulta [readme.txt](readme.txt) para los requisitos y el historial.
+La versión 1.0.0 contiene el plugin y catálogos de español. El dominio de traducción es **simple-podcast-importer**. El ZIP instalable debe tener una única carpeta raíz con ese nombre y excluir los archivos de desarrollo de .distignore. Conserva los archivos de licencia y las traducciones. Consulta [readme.txt](readme.txt) para los requisitos y el historial.
 
 ## Verificación
 

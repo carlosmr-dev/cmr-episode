@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: CMR Podcast
+ * Plugin Name: Simple Podcast Importer
  * Description: Preview and import selected podcast episodes from a public RSS feed.
  * Version: 1.0.0
  * Requires at least: 6.0
@@ -9,7 +9,7 @@
  * Author URI: https://carlosmr.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: cmr-episode
+ * Text Domain: simple-podcast-importer
  * Domain Path: /languages
  */
 
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', static function () {
     // Bundled Spanish translations also work in standalone ZIP installs.
-    load_plugin_textdomain( 'cmr-episode', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    load_plugin_textdomain( 'simple-podcast-importer', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }, 0 );
 
 const TYPE = 'cmr_episode';
@@ -27,28 +27,28 @@ const TOPIC = 'cmr_episode_topic';
 
 function schema() {
     return array(
-        'audio' => array( __('MP3 URL', 'cmr-episode'), 'url' ),
-        'source' => array( __('Original episode', 'cmr-episode'), 'url' ),
+        'audio' => array( __('MP3 URL', 'simple-podcast-importer'), 'url' ),
+        'source' => array( __('Original episode', 'simple-podcast-importer'), 'url' ),
     );
 }
 
 function register_content() {
     register_post_type( TYPE, array(
-        'labels' => array( 'name' => __('Episodes', 'cmr-episode'), 'singular_name' => __('Episode', 'cmr-episode'), 'add_new_item' => __('Episode', 'cmr-episode') ),
+        'labels' => array( 'name' => __('Episodes', 'simple-podcast-importer'), 'singular_name' => __('Episode', 'simple-podcast-importer'), 'add_new_item' => __('Episode', 'simple-podcast-importer') ),
         'public' => true, 'show_ui' => true, 'show_in_rest' => true,
         'has_archive' => false, 'rewrite' => false,
         'menu_icon' => 'dashicons-microphone',
         'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'page-attributes' ),
     ) );
     register_taxonomy( TOPIC, TYPE, array(
-        'label' => __('Series', 'cmr-episode'), 'hierarchical' => true, 'show_admin_column' => true,
+        'label' => __('Series', 'simple-podcast-importer'), 'hierarchical' => true, 'show_admin_column' => true,
         'public' => false, 'show_ui' => true, 'show_in_rest' => true, 'rewrite' => false,
     ) );
 }
 add_action( 'init', __NAMESPACE__ . '\\register_content' );
 
 add_action( 'add_meta_boxes_cmr_episode', static function () {
-    add_meta_box( 'cmr-episode', __('Details', 'cmr-episode'), static function ( $post ) {
+    add_meta_box( 'cmr-episode', __('Details', 'simple-podcast-importer'), static function ( $post ) {
         wp_nonce_field( 'cmr_episode', 'cmr_episode_nonce' );
         foreach ( schema() as $key => list( $label, $kind ) ) {
             $value = get_post_meta( $post->ID, '_cmr_episode_' . $key, true );
@@ -90,7 +90,7 @@ function details( $id ) {
     $html = '';
 
     if ( $m['audio'] ) $html .= '<audio controls preload="none" style="max-width:100%" src="' . esc_url( $m['audio'] ) . '"></audio>';
-    if ( $m['source'] ) $html .= '<p><a href="' . esc_url( $m['source'] ) . '">' . esc_html( __('Original episode', 'cmr-episode') ) . '</a></p>';
+    if ( $m['source'] ) $html .= '<p><a href="' . esc_url( $m['source'] ) . '">' . esc_html( __('Original episode', 'simple-podcast-importer') ) . '</a></p>';
     return $html;
 }
 
@@ -121,7 +121,7 @@ add_shortcode( 'cmr_episodes', static function ( $atts ) {
     $args['orderby'] = array( 'date' => 'DESC', 'ID' => 'DESC' );
     $list = new \WP_Query( $args );
 
-    if ( ! $list->posts ) $html .= '<p>' . esc_html( __('No results.', 'cmr-episode') ) . '</p>';
+    if ( ! $list->posts ) $html .= '<p>' . esc_html( __('No results.', 'simple-podcast-importer') ) . '</p>';
     foreach ( $list->posts as $item ) {
         $id = $item->ID;
         $title = esc_html( get_the_title( $id ) );
@@ -129,8 +129,8 @@ add_shortcode( 'cmr_episodes', static function ( $atts ) {
             . '<h3><a href="' . esc_url( get_permalink( $id ) ) . '">' . $title . '</a></h3>'
             . wpautop( esc_html( get_the_excerpt( $item ) ) ) . details( $id ) . '</article>';
     }
-    if ( $page > 1 ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_episode_page', $page - 1 ) ) . '">' . esc_html( __('Previous', 'cmr-episode') ) . '</a> ';
-    if ( $page < $list->max_num_pages ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_episode_page', $page + 1 ) ) . '">' . esc_html( __('Next', 'cmr-episode') ) . '</a>';
+    if ( $page > 1 ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_episode_page', $page - 1 ) ) . '">' . esc_html( __('Previous', 'simple-podcast-importer') ) . '</a> ';
+    if ( $page < $list->max_num_pages ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_episode_page', $page + 1 ) ) . '">' . esc_html( __('Next', 'simple-podcast-importer') ) . '</a>';
     $busy = false;
     return $html . '</section>';
 } );
@@ -186,7 +186,7 @@ function rss_page() {
     echo '<div class="wrap"><h1>Podcast RSS</h1><form method="post">';
     wp_nonce_field( 'cmr_rss' );
     echo '<label>RSS <input type="url" required name="feed_url" class="regular-text" placeholder="https://"></label> ';
-    submit_button( __('Preview', 'cmr-episode'), 'secondary', 'preview', false );
+    submit_button( __('Preview', 'simple-podcast-importer'), 'secondary', 'preview', false );
     echo '</form>';
     $key = 'cmr_rss_' . get_current_user_id();
     if ( isset( $_POST['feed_url'] ) ) {
@@ -201,15 +201,15 @@ function rss_page() {
             echo '<form method="post"><input type="hidden" name="token" value="' . esc_attr( $token ) . '">';
             wp_nonce_field( 'cmr_rss' );
             foreach ( $rows as $i => $row ) echo '<p><label><input type="checkbox" name="selected[]" value="' . absint( $i ) . '">' . esc_html( $row['title'] ) . '</label></p>';
-            submit_button( __('Import drafts', 'cmr-episode') );
+            submit_button( __('Import drafts', 'simple-podcast-importer') );
             echo '</form>';
         } else {
-            echo '<p>' . esc_html( __('No readable MP3 episodes. Check RSS, HTTPS and the 2 MB limit.', 'cmr-episode') ) . '</p>';
+            echo '<p>' . esc_html( __('No readable MP3 episodes. Check RSS, HTTPS and the 2 MB limit.', 'simple-podcast-importer') ) . '</p>';
         }
     } elseif ( isset( $_POST['token'] ) ) {
         check_admin_referer( 'cmr_rss' );
         $data = get_transient( $key );
-        if ( ! $data || $data['token'] !== sanitize_text_field( wp_unslash( $_POST['token'] ) ) ) wp_die( esc_html( __('Preview expired.', 'cmr-episode') ) );
+        if ( ! $data || $data['token'] !== sanitize_text_field( wp_unslash( $_POST['token'] ) ) ) wp_die( esc_html( __('Preview expired.', 'simple-podcast-importer') ) );
         $count = $errors = 0;
         foreach ( array_map( 'absint', (array) wp_unslash( $_POST['selected'] ?? array() ) ) as $index ) {
             if ( ! isset( $data['rows'][$index] ) ) continue;
@@ -218,7 +218,7 @@ function rss_page() {
             elseif ( $result ) $count++;
         }
         delete_transient( $key );
-        echo '<p>' . esc_html( __('New drafts', 'cmr-episode') ) . ': ' . absint( $count ) . ' · ' . esc_html( __('Errors', 'cmr-episode') ) . ': ' . absint( $errors ) . '</p>';
+        echo '<p>' . esc_html( __('New drafts', 'simple-podcast-importer') ) . ': ' . absint( $count ) . ' · ' . esc_html( __('Errors', 'simple-podcast-importer') ) . ': ' . absint( $errors ) . '</p>';
     }
     echo '</div>';
 }
