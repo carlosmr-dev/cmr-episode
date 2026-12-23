@@ -1,0 +1,47 @@
+msgid ""
+msgstr "Project-Id-Version: cmr-episode 0.1.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Details"
+msgstr "Detalles"
+
+msgid "Episode"
+msgstr "Episodio"
+
+msgid "Episodes"
+msgstr "Episodios"
+
+msgid "Errors"
+msgstr "Errores"
+
+msgid "Import drafts"
+msgstr "Importar borradores"
+
+msgid "MP3 URL"
+msgstr "URL del MP3"
+
+msgid "New drafts"
+msgstr "Nuevos borradores"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "No readable MP3 episodes. Check RSS, HTTPS and the 2 MB limit."
+msgstr "No se encontraron episodios MP3. Revisa RSS, HTTPS y el límite de 2 MB."
+
+msgid "No results."
+msgstr "Sin resultados."
+
+msgid "Original episode"
+msgstr "Episodio original"
+
+msgid "Preview"
+msgstr "Vista previa"
+
+msgid "Preview expired."
+msgstr "Vista previa caducada."
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Series"
+msgstr "Series"
